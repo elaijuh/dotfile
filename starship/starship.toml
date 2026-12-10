@@ -2,9 +2,7 @@ format = """
 $username\
 $hostname\
 $directory\
-$git_branch\
-$git_state\
-$git_status\
+$vcs\
 $cmd_duration\
 $fill\
 $kubernetes\
@@ -24,6 +22,15 @@ fish_style_pwd_dir_length = 1
 success_symbol = "[❯](green)"
 error_symbol = "[❯](red)"
 vimcmd_symbol = "[❮](purple)"
+
+[vcs]
+order = ["jj", "git", "hg", "pijul", "fossil"]
+jj_modules = "$jj_bookmark$jj_change$jj_metrics$jj_status"
+
+[jj_bookmark]
+format = "[$symbol$bookmark(@$remote)$diverged( \\(+$overflow_count\\))]($style) "
+
+[jj_]
 
 [git_branch]
 format = "[$branch]($style)"

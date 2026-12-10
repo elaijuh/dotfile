@@ -1,12 +1,11 @@
 typeset -U path fpath
-path=("$HOME/.local/bin" "$HOME/.pulumi/bin" "/opt/homebrew/bin" "/opt/homebrew/opt/coreutils/libexec/gnubin" $path)
-fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
+path=("$HOME/.local/bin" "/opt/homebrew/bin" "/opt/homebrew/opt/coreutils/libexec/gnubin" $path)
+fpath=($XDG_DATA_HOME/zsh/site-functions /opt/homebrew/share/zsh/site-functions $fpath)
+HOMEBREW_NO_ANALYTICS=1
 
-# Generated for envman. Do not edit.
-[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
 
 # >>> zi setup >>>
-source '/Users/jiale.hu/.config/zi/setup.zsh'
+source '/Users/hjl/.config/zi/setup.zsh'
 zi ice wait lucid blockf atpull'zi creinstall -q .' \
   atload'zicompinit; zicdreplay; autoload -Uz bashcompinit && bashcompinit; complete -C /opt/homebrew/bin/aws_completer aws'
 zi light zsh-users/zsh-completions
@@ -32,14 +31,13 @@ zstyle ':completion:*' menu no
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 # <<< zi setup <<<
 
-# zoxied setup
-eval "$(zoxide init zsh --no-cmd)"
+
+# zoxied
+eval "$(zoxide init zsh)"
 alias z=__zoxide_z
 
-# fzf setup
+# fzf
 source <(fzf --zsh)
 
-
-
-# Last
+### Last
 eval "$(starship init zsh)"
